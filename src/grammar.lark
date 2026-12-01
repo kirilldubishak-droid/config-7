@@ -1,0 +1,28 @@
+// Грамматика учебного конфигурационного языка, вариант 7.
+// Вход: текст из стандартного ввода. Выход: дерево разбора.
+
+start: statement*
+
+statement: const_def | expr_stmt
+
+const_def: "def" NAME ":=" value ";"
+expr_stmt: value ";"
+
+value: number | string | array | ref
+
+array: "<<" [value ("," value)*] ">>"
+ref: "[" NAME "]"
+
+NAME: /[_A-Z][_a-zA-Z0-9]*/
+NUMBER: /[+-]?[0-9]+\.[0-9]+/
+STRING: /"([^"\\]|\\.)*"/
+
+number: NUMBER
+string: STRING
+
+COMMENT_LINE: /![^\n]*/
+COMMENT_BLOCK: /\{(.|\n)*?\}/
+
+%ignore COMMENT_LINE
+%ignore COMMENT_BLOCK
+%ignore /[ \t\r\n]+/
