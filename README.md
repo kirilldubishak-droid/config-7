@@ -84,3 +84,15 @@ echo '[Нет];' | python3 src/tool.py
 ```text
 ошибка: неизвестное имя: Нет
 ```
+
+## Проверка с двумя числами
+
+Измените два числа в объявлениях `_1` и `_2` в `examples/review.cfg`.
+Выполните из корня проекта:
+
+```sh
+python3 src/tool.py < examples/review.cfg > output.yaml
+cat output.yaml
+```
+
+В конце YAML будут выведены имена `_1` и `_2` и их новые значения.

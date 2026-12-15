@@ -29,7 +29,7 @@ class TestTool(unittest.TestCase):
 
     def test_empty(self):
         """Пустой ввод даёт пустые разделы."""
-        self.assertEqual(doc(""), "constants:\nresults:\n")
+        self.assertEqual(doc(""), "results:\nconstants:\n")
 
     def test_two_domains(self):
         """Смешанный текст двух областей преобразуется."""

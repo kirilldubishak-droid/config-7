@@ -10,7 +10,7 @@ from yaml_emit import dump
 def translate(text):
     """Преобразовать текст конфигурации в текст YAML."""
     constants, results = evaluate(parse(text))
-    return dump({"constants": constants, "results": results})
+    return dump({"results": results, "constants": constants})
 
 
 def main(argv=None):
