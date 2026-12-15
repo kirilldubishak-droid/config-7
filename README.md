@@ -96,3 +96,12 @@ cat output.yaml
 ```
 
 В конце YAML будут выведены имена `_1` и `_2` и их новые значения.
+
+## Демонстрация в TOML
+
+Экспорт записывает вычисленные значения и именованные переменные
+в файл TOML.
+
+```sh
+python3 src/export_toml.py --input examples/review.cfg --output output.toml
+```
