@@ -4,12 +4,14 @@ import sys
 
 from cfgparse import ConfigError, parse
 from model import evaluate
+from review_numbers import split_numbers
 from yaml_emit import dump
 
 
 def translate(text):
     """Преобразовать текст конфигурации в текст YAML."""
-    constants, results = evaluate(parse(text))
+    config, _ = split_numbers(text, "!")
+    constants, results = evaluate(parse(config))
     return dump({"results": results, "constants": constants})
 
 
@@ -18,7 +20,7 @@ def main(argv=None):
     del argv
     try:
         return dump_and_print(sys.stdin.read())
-    except ConfigError as err:
+    except (ConfigError, ValueError) as err:
         print("ошибка: %s" % err, file=sys.stderr)
         return 1
 

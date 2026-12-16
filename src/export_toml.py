@@ -8,6 +8,7 @@ import sys
 
 from cfgparse import ConfigError, parse
 from model import evaluate
+from review_numbers import add_numbers, split_numbers
 
 
 def format_key(key):
@@ -46,11 +47,12 @@ def main():
     cli.add_argument("--output", type=Path, required=True)
     args = cli.parse_args()
     try:
-        tree = parse(args.input.read_text(encoding="utf-8"))
-        fields = output_fields(tree)
+        source = args.input.read_text(encoding="utf-8")
+        config, numbers = split_numbers(source, "!")
+        fields = add_numbers(dict(output_fields(parse(config))), numbers)
         text = "".join(
             f"{format_key(key)} = {format_value(value)}\n"
-            for key, value in fields
+            for key, value in fields.items()
         )
         args.output.write_text(text, encoding="utf-8")
     except (OSError, ValueError, ConfigError, RecursionError) as error:
