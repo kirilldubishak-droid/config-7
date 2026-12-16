@@ -48,7 +48,7 @@ def main():
     args = cli.parse_args()
     try:
         source = args.input.read_text(encoding="utf-8")
-        config, numbers = split_numbers(source, "!")
+        config, numbers = split_numbers(source, "!", trailing=True)
         fields = add_numbers(dict(output_fields(parse(config))), numbers)
         text = "".join(
             f"{format_key(key)} = {format_value(value)}\n"
